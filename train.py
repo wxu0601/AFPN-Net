@@ -63,7 +63,7 @@ def train_afpn_net_fused_innovation(adata, hidden_dims=[512, 32], n_epochs=500, 
             adata.obsm['AFPNNet'] = z_for_mining.cpu().numpy()
             embeddings = adata.obsm['AFPNNet']
             if verbose:
-                print(f'\nEpoch {epoch}: 融合创新三元组挖掘...')
+               print(f'\nEpoch {epoch}: Fused-Innovation Triplet Mining...')
             anchor_ind, positive_ind, negative_ind, optimal_clusters = create_optimized_hard_triplets(embeddings, epoch - 300, n_epochs - 300, random_state=random_seed + epoch, verbose=verbose)
             current_n_clusters = optimal_clusters
         model.train()
@@ -175,5 +175,5 @@ def train_conditional_ae_on_embedding(adata, key_in='AFPNNet', key_out='AFPNNet_
     adata.obsm[key_out] = z_final.cpu().numpy()
     pd.DataFrame(cae_training_log).to_csv(os.path.join(RESULTS_DIR, 'cae_training_log.csv'), index=False)
     if verbose:
-        print(f'条件自编码器训练完成，输出维度: {adata.obsm[key_out].shape}')
+      print(f'Conditional autoencoder training completed. Output shape: {adata.obsm[key_out].shape}')
     return adata
