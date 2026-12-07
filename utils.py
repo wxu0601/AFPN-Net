@@ -64,7 +64,7 @@ def build_enhanced_fused_adjacency_matrix(adata_concat, adj_list, graph_mode='in
 
 def create_optimized_hard_triplets(embeddings, epoch, max_epochs, random_state=42, verbose=False):
     if verbose:
-        print(f'🎯 优化困难三元组挖掘 (Epoch {epoch})')
+       print(f'Optimized Hard Triplet Mining (Epoch {epoch})')
     progress = epoch / max_epochs
     n_samples = len(embeddings)
     scales = [max(12, n_samples // 800), max(22, n_samples // 500), max(35, n_samples // 300)]
